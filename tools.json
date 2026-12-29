@@ -1,0 +1,441 @@
+{
+  "server": "developer-reference-data",
+  "title": "Developer Reference Data: CVE, Certificates, Countries & Packages (20 Tools)",
+  "endpoint": "https://developer-reference-data.mcpize.run/mcp",
+  "source": "https://developer-reference-data.mcpize.run/api/v1/tools",
+  "fetched_at": "2026-12-29",
+  "tool_count": 20,
+  "tools": [
+    {
+      "name": "get_cat_facts",
+      "title": null,
+      "description": "Get random cat facts with fact text and length from the CatFact API (2-15 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 3,673 calls, Business $29 for 11,836 calls). Hard cap: max 20 rows.\n\nlimit: 1-20 facts (default 10).\n\nReturns one record per fact: fact, length, source, scraped_at. Upstream failures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          }
+        }
+      },
+      "examplePrompt": "Give me a random cat fact",
+      "exampleArgs": {
+        "limit": 1
+      }
+    },
+    {
+      "name": "get_cve_record",
+      "title": null,
+      "description": "Look up one CVE record from CIRCL Vulnerability Lookup with title, description, affected products and references (2-20 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 3,673 calls, Business $29 for 11,836 calls). Hard cap: max 20 rows.\n\ncve_id: CVE identifier, e.g. \"CVE-2024-3094\" (default) or \"CVE-2021-44228\"; lowercase cve- is accepted.\nlimit: 1-20 rows (default 1); one CVE lookup returns one record.\n\nReturns one record: cve_id, state, published_at, updated_at, assigner, title, description, affected, references,\ncve_url, source, scraped_at. Upstream failures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 1
+          },
+          "cve_id": {
+            "type": "string",
+            "default": "CVE-2024-3094"
+          }
+        }
+      },
+      "examplePrompt": "Get details for CVE-2021-44228",
+      "exampleArgs": {
+        "limit": 1,
+        "cve_id": "CVE-2021-44228"
+      }
+    },
+    {
+      "name": "get_latest_cve_records",
+      "title": null,
+      "description": "Get the latest vulnerability records from CIRCL's CVE API with scores, aliases and affected versions (2-20 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 3,673 calls, Business $29 for 11,836 calls). Hard cap: max 20 rows.\n\nlimit: 1-20 records (default 10).\n\nReturns one record per vulnerability: id, url, type (e.g. CVSS_V3), references_type, score, aliases, details,\nmodified, published, versions, source, scraped_at. Upstream failures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          }
+        }
+      },
+      "examplePrompt": "Show me the 3 most recent CVE vulnerabilities",
+      "exampleArgs": {
+        "limit": 3
+      }
+    },
+    {
+      "name": "get_uk_carbon_factors",
+      "title": null,
+      "description": "Get UK National Grid electricity carbon emission factors in gCO2/kWh for 14 fuel types (2-15 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 3,673 calls, Business $29 for 11,836 calls). Hard cap: max 20 rows.\n\nlimit: 1-20 rows (default 10); the Carbon Intensity API returns one row with every fuel factor, so one row is normal.\n\nReturns one row per snapshot with fuel fields: oil, coal, wind, hydro, other, solar, biomass, nuclear, dutch_imports,\nirish_imports, french_imports, pumped_storage, gas_open_cycle, gas_combined_cycle, plus source and scraped_at.\nUpstream failures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          }
+        }
+      },
+      "examplePrompt": "Get the current UK National Grid carbon emission factors",
+      "exampleArgs": {
+        "limit": 1
+      }
+    },
+    {
+      "name": "list_canada_cities",
+      "title": null,
+      "description": "List city names from the CountriesNow countries endpoint's fixed Canada entry (2-15 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 3,673 calls, Business $29 for 11,836 calls). Hard cap: max 20 rows.\n\nlimit: 1-20 cities (default 10). The Actor reads the CountriesNow /countries response and returns cities from its\nfixed index-35 entry (Canada, ISO2 CA).\n\nReturns one record per city: value (city name), source, scraped_at. Upstream failures return ToolError with HTTP\nstatus.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          }
+        }
+      },
+      "examplePrompt": "List some major cities in Canada",
+      "exampleArgs": {
+        "limit": 10
+      }
+    },
+    {
+      "name": "list_cat_breeds",
+      "title": null,
+      "description": "List cat breeds with country, coat, origin and pattern from the CatFact API (2-15 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 3,673 calls, Business $29 for 11,836 calls). Hard cap: max 20 rows.\n\nlimit: 1-20 breeds (default 10).\n\nReturns one record per breed: country, coat, breed, origin, pattern, source, scraped_at. Upstream failures return\nToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          }
+        }
+      },
+      "examplePrompt": "Show me 5 cat breeds",
+      "exampleArgs": {
+        "limit": 5
+      }
+    },
+    {
+      "name": "list_cisa_kev_vulnerabilities",
+      "title": null,
+      "description": "List vulnerabilities in CISA's Known Exploited Vulnerabilities catalog with due dates and ransom flags (2-20 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 3,673 calls, Business $29 for 11,836 calls). Hard cap: max 20 rows.\n\nlimit: 1-20 records (default 10).\n\nReturns one record per KEV entry: cveid, vendorproject, product, vulnerabilityname, dateadded, duedate, cwes, notes,\nrequiredaction, shortdescription, knownransomwarecampaignuse, source, scraped_at. Upstream failures return ToolError\nwith HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          }
+        }
+      },
+      "examplePrompt": "List the most recent CISA known exploited vulnerabilities",
+      "exampleArgs": {
+        "limit": 5
+      }
+    },
+    {
+      "name": "list_cocoapods_pods",
+      "title": null,
+      "description": "List rows from the CocoaPods all-pods version index CDN text file with prefix, shard and pod_name fields (2-15 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 3,673 calls, Business $29 for 11,836 calls). Hard cap: max 20 rows.\n\nlimit: 1-20 index rows (default 10). The source is the CocoaPods all_pods_versions_a_0_1.txt index and the Actor\nsplits each line into prefix, shard and pod_name; the pod_name field may contain a slash-joined version path (for\nexample \"0.0.4/1.0.0/1.0.1\"), and rows are not sorted by popularity.\n\nReturns one record per index line: prefix, shard, pod_name, source, scraped_at. Upstream failures return ToolError\nwith HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          }
+        }
+      },
+      "examplePrompt": "List some pods from the CocoaPods index",
+      "exampleArgs": {
+        "limit": 10
+      }
+    },
+    {
+      "name": "list_country_cities",
+      "title": null,
+      "description": "List city names for Germany or any CountriesNow country, with offset paging (2-15 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 3,673 calls, Business $29 for 11,836 calls). Hard cap: max 20 rows.\n\ncountry: country name from the CountriesNow countries list, e.g. \"Germany\" (default), \"France\", \"United States\"\nor \"United Kingdom\"; CountriesNow matches names case-insensitively. offset: zero-based index of the first city to\nreturn (default 0), for paging long lists across calls. limit: 1-20 cities per call (default 10).\n\nReturns one record per city: value (city name), source (\"CountriesNow cities\" for live rows or the bundled\n9,637-city Germany snapshot label when the live API is rate-limited), scraped_at. A country with no cities or an\noffset past the end raises ToolError. Upstream failures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10,
+            "maximum": 20,
+            "minimum": 1,
+            "description": "City rows to return, 1-20 (default 10); the whole call is capped at 20 rows."
+          },
+          "offset": {
+            "type": "integer",
+            "default": 0,
+            "minimum": 0,
+            "description": "Zero-based index of the first city to return (default 0); use with limit to page long city lists."
+          },
+          "country": {
+            "type": "string",
+            "default": "Germany",
+            "description": "Country name from the CountriesNow countries list, e.g. \"Germany\" (default), \"France\", \"United States\" or \"United Kingdom\"; names are matched case-insensitively."
+          }
+        }
+      },
+      "examplePrompt": "List 10 cities in France",
+      "exampleArgs": {
+        "limit": 10,
+        "country": "France"
+      }
+    },
+    {
+      "name": "list_country_currencies",
+      "title": null,
+      "description": "List countries with ISO2, ISO3 and currency codes from CountriesNow (2-15 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 3,673 calls, Business $29 for 11,836 calls). Hard cap: max 20 rows.\n\nlimit: 1-20 countries (default 10).\n\nReturns one record per country: name, iso2, iso3, currency, source, scraped_at. Upstream failures return ToolError\nwith HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          }
+        }
+      },
+      "examplePrompt": "Show currency codes for 5 countries",
+      "exampleArgs": {
+        "limit": 5
+      }
+    },
+    {
+      "name": "list_country_dial_codes",
+      "title": null,
+      "description": "List countries with ISO alpha-2 codes and international telephone dial codes from CountriesNow (2-15 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 3,673 calls, Business $29 for 11,836 calls). Hard cap: max 20 rows.\n\nlimit: 1-20 countries (default 10).\n\nReturns one record per country: name, code (ISO2), dial_code (e.g. \"+93\"), source, scraped_at. Upstream failures\nreturn ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          }
+        }
+      },
+      "examplePrompt": "Get international dial codes for 5 countries",
+      "exampleArgs": {
+        "limit": 5
+      }
+    },
+    {
+      "name": "list_country_flags",
+      "title": null,
+      "description": "List countries with ISO2/ISO3 codes and flag image URLs from CountriesNow (2-15 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 3,673 calls, Business $29 for 11,836 calls). Hard cap: max 20 rows.\n\nlimit: 1-20 countries (default 10).\n\nReturns one record per country: name, flag (Wikimedia image URL), iso2, iso3, source, scraped_at. Upstream failures\nreturn ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          }
+        }
+      },
+      "examplePrompt": "Get flag image URLs for 5 countries",
+      "exampleArgs": {
+        "limit": 5
+      }
+    },
+    {
+      "name": "list_country_population",
+      "title": null,
+      "description": "List population rows from CountriesNow with country, code, ISO3, year and population value (2-15 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 3,673 calls, Business $29 for 11,836 calls). Hard cap: max 20 rows.\n\nlimit: 1-20 countries (default 10). The Actor returns the first population-count entry per country (for example year\n1960 in the current upstream response), not the latest year.\n\nReturns one record per country: country, code, value (population), iso3, year, source, scraped_at. Upstream\nfailures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          }
+        }
+      },
+      "examplePrompt": "List historical population data for 5 countries",
+      "exampleArgs": {
+        "limit": 5
+      }
+    },
+    {
+      "name": "list_us_states",
+      "title": null,
+      "description": "List US states and territories with full name and two-letter state code from CountriesNow (2-15 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 3,673 calls, Business $29 for 11,836 calls). Hard cap: max 20 rows.\n\nlimit: 1-20 states (default 10). The Actor's country query is fixed to the United States.\n\nReturns one record per state: name, state_code, source, scraped_at. Upstream failures return ToolError with HTTP\nstatus.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          }
+        }
+      },
+      "examplePrompt": "List all 50 US states and their codes",
+      "exampleArgs": {
+        "limit": 20
+      }
+    },
+    {
+      "name": "lookup_file_hash",
+      "title": null,
+      "description": "Look up a SHA-256 file hash in CIRCL Hashlookup for known file names, sizes, MIME types and malware labels (2-20 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 3,673 calls, Business $29 for 11,836 calls). Hard cap: max 20 rows.\n\nsha256: 64-character hex SHA-256 hash, e.g. the default EICAR sample\n\"275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f\". limit: 1-20 rows (default 1).\n\nReturns one record: sha256, sha1, md5, file_name, file_size, mime_type, known_malicious, source_database,\ninserted_at, source, scraped_at. An unknown hash may return a tool error when the source has no record;\nupstream failures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 1
+          },
+          "sha256": {
+            "type": "string",
+            "default": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f"
+          }
+        }
+      },
+      "examplePrompt": "Check if this file hash is known as malicious",
+      "exampleArgs": {
+        "limit": 1,
+        "sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f"
+      }
+    },
+    {
+      "name": "search_cdnjs_libraries",
+      "title": null,
+      "description": "Search cdnjs for JavaScript and CSS libraries or inspect one library by name (2-20 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 3,673 calls, Business $29 for 11,836 calls). Hard cap: max 20 rows.\n\nquery: keyword to search, e.g. \"react\" (default) or \"chart\". library_name: exact library name to look up, e.g.\n\"jquery\" (optional; can be combined with query). include_version_history: also return the versions list and SRI\nhashes (slower). limit: 1-20 libraries (default 10).\n\nReturns one record per library: title (name), description, version, license, url (homepage or repository),\nlatest_asset_url, repository_url, company, input_url, source_url, raw (the cdnjs JSON), and with history versions\nand sri. Upstream failures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          },
+          "query": {
+            "type": "string",
+            "default": "react"
+          },
+          "library_name": {
+            "type": "string",
+            "default": ""
+          },
+          "include_version_history": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "examplePrompt": "Find the latest version of react library",
+      "exampleArgs": {
+        "limit": 1,
+        "query": "react",
+        "library_name": "react"
+      }
+    },
+    {
+      "name": "search_certspotter_certificates",
+      "title": null,
+      "description": "Search Cert Spotter certificate transparency issuances for a domain and its subdomains (2-20 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 3,673 calls, Business $29 for 11,836 calls). Hard cap: max 20 rows.\n\ndomain: domain name, e.g. \"example.com\" (default) or \"github.com\". limit: 1-20 certificates (default 10).\n\nReturns one record per certificate: id, revoked, dns_names, not_after, not_before, tbs_sha256, cert_sha256,\npubkey_sha256, source, scraped_at. Upstream failures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          },
+          "domain": {
+            "type": "string",
+            "default": "example.com"
+          }
+        }
+      },
+      "examplePrompt": "List recent certificates for github.com",
+      "exampleArgs": {
+        "limit": 5,
+        "domain": "github.com"
+      }
+    },
+    {
+      "name": "search_clickup_templates",
+      "title": null,
+      "description": "List ClickUp workflow templates with title, item URL, creator byline and summary (5-30 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 3,673 calls, Business $29 for 11,836 calls). Hard cap: max 20 rows.\n\nurls: ClickUp template pages to scrape, e.g. [\"https://clickup.com/templates\"] (default) or a category URL; at most\n5 URLs. limit: 1-20 templates per URL (default 10).\n\nReturns one record per template: title, url, description (null when absent), company, kind, index, input_url,\nsource_url, source. Category navigation links are excluded. Upstream failures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "urls": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "default": 10
+          }
+        }
+      },
+      "examplePrompt": "Find ClickUp templates for project management",
+      "exampleArgs": {
+        "urls": [
+          "https://clickup.com/templates"
+        ],
+        "limit": 5
+      }
+    },
+    {
+      "name": "search_clinical_trials",
+      "title": null,
+      "description": "Search ClinicalTrials.gov v2 for studies by condition, drug or term with status, phases, dates and locations (2-20 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 3,673 calls, Business $29 for 11,836 calls). Hard cap: max 20 rows.\n\nquery: condition, intervention or keyword, e.g. \"diabetes\" (default), \"melanoma\" or \"GLP-1\".\nlimit: 1-20 studies (default 10).\n\nReturns one record per study: nct_id, brief_title, official_title, overall_status, start_date, completion_date,\nconditions, phases, brief_summary, locations_count, source, search. Upstream failures return ToolError with HTTP\nstatus.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          },
+          "query": {
+            "type": "string",
+            "default": "diabetes"
+          }
+        }
+      },
+      "examplePrompt": "Search for ongoing GLP-1 clinical trials",
+      "exampleArgs": {
+        "limit": 5,
+        "query": "GLP-1"
+      }
+    },
+    {
+      "name": "search_codeberg_repos",
+      "title": null,
+      "description": "Search public Codeberg repositories by keyword with owner, stars, forks, language and topics (5-40 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 3,673 calls, Business $29 for 11,836 calls). Hard cap: max 20 rows.\n\nquery: keyword or repository name, e.g. \"python\" (default), \"wayland\" or \"activitypub\". limit: 1-20 repositories\n(default 10).\n\nReturns one record per repository: value (full_name), name, owner, url, description, stars, forks, language,\ntopics, updated_at, source, scraped_at. Upstream failures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          },
+          "query": {
+            "type": "string",
+            "default": "python"
+          }
+        }
+      },
+      "examplePrompt": "Search for activitypub repositories on Codeberg",
+      "exampleArgs": {
+        "limit": 5,
+        "query": "activitypub"
+      }
+    }
+  ]
+}

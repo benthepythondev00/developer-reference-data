@@ -1,0 +1,25 @@
+{
+  "name": "developer-reference-data",
+  "version": "1.0.0",
+  "description": "Twenty read-only developer tools and reference data for AI agents in one MCP server: UK grid carbon factors, cat breeds and facts, cdnjs libraries, Cert Spotter certificates, CIRCL CVE records and hash lookups, CISA KEV, ClickUp templates, ClinicalTrials.gov studies, CocoaPods specs, Codeberg repositories, and CountriesNow city lists for...",
+  "license": "MIT",
+  "homepage": "https://mcpize.com/mcp/developer-reference-data",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/benthepythondev00/developer-reference-data.git"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "mcpize",
+    "claude-code",
+    "cursor",
+    "vscode",
+    "chatgpt",
+    "ai-agents",
+    "streamable-http",
+    "developer-tools",
+    "developer-reference"
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.benthepythondev00/developer-reference-data",
+  "title": "Developer Reference Data MCP: CVE, Certificates, Countries & 20 Tools",
+  "description": "MCP server with 20 developer tools for AI agents: CISA KEV, CIRCL CVE and hash lookup, certificate.",
+  "repository": {
+    "url": "https://github.com/benthepythondev00/developer-reference-data",
+    "source": "github"
+  },
+  "websiteUrl": "https://mcpize.com/mcp/developer-reference-data",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://developer-reference-data.mcpize.run/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional when paying per call via x402 ($0.01 USDC on Base across all 20 tools). Required for MCPize Free and paid keys from https://mcpize.com/mcp/developer-reference-data, sent as 'Bearer <key>'. Plans: Free $0 (50 calls/month); Pro $9/month (3,673 calls/month); Business $29/month (11,836 calls/month).",
+          "placeholder": "Bearer <key>",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "auth": {
+        "type": "bearer_or_x402",
+        "header": "Authorization",
+        "format": "Bearer <key>",
+        "signupUrl": "https://mcpize.com/mcp/developer-reference-data",
+        "x402": {
+          "protocol": "x402",
+          "network": "base",
+          "asset": "USDC",
+          "pricePerCallUsdc": "0.01",
+          "keyless": true
+        }
+      },
+      "tools": [
+        {
+          "name": "get_cat_facts",
+          "description": "Get random cat facts with fact text and length from the CatFact API (2-15 s)."
+        },
+        {
+          "name": "get_cve_record",
+          "description": "Look up one CVE record from CIRCL Vulnerability Lookup with title, description, affected products and."
+        },
+        {
+          "name": "get_latest_cve_records",
+          "description": "Get the latest vulnerability records from CIRCL's CVE API with scores, aliases and affected versions (2-20 s)."
+        },
+        {
+          "name": "get_uk_carbon_factors",
+          "description": "Get UK National Grid electricity carbon emission factors in gCO2/kWh for 14 fuel types (2-15 s)."
+        },
+        {
+          "name": "list_canada_cities",
+          "description": "List city names from the CountriesNow countries endpoint's fixed Canada entry (2-15 s)."
+        },
+        {
+          "name": "list_cat_breeds",
+          "description": "List cat breeds with country, coat, origin and pattern from the CatFact API (2-15 s)."
+        },
+        {
+          "name": "list_cisa_kev_vulnerabilities",
+          "description": "List vulnerabilities in CISA's Known Exploited Vulnerabilities catalog with due dates and ransom flags (2-20."
+        },
+        {
+          "name": "list_cocoapods_pods",
+          "description": "List rows from the CocoaPods all-pods version index CDN text file with prefix, shard and pod_name fields."
+        },
+        {
+          "name": "list_country_cities",
+          "description": "List city names for Germany or any CountriesNow country, with offset paging (2-15 s)."
+        },
+        {
+          "name": "list_country_currencies",
+          "description": "List countries with ISO2, ISO3 and currency codes from CountriesNow (2-15 s)."
+        },
+        {
+          "name": "list_country_dial_codes",
+          "description": "List countries with ISO alpha-2 codes and international telephone dial codes from CountriesNow (2-15 s)."
+        },
+        {
+          "name": "list_country_flags",
+          "description": "List countries with ISO2/ISO3 codes and flag image URLs from CountriesNow (2-15 s)."
+        },
+        {
+          "name": "list_country_population",
+          "description": "List population rows from CountriesNow with country, code, ISO3, year and population value (2-15 s)."
+        },
+        {
+          "name": "list_us_states",
+          "description": "List US states and territories with full name and two-letter state code from CountriesNow (2-15 s)."
+        },
+        {
+          "name": "lookup_file_hash",
+          "description": "Look up a SHA-256 file hash in CIRCL Hashlookup for known file names, sizes, MIME types and malware labels."
+        },
+        {
+          "name": "search_cdnjs_libraries",
+          "description": "Search cdnjs for JavaScript and CSS libraries or inspect one library by name (2-20 s)."
+        },
+        {
+          "name": "search_certspotter_certificates",
+          "description": "Search Cert Spotter certificate transparency issuances for a domain and its subdomains (2-20 s)."
+        },
+        {
+          "name": "search_clickup_templates",
+          "description": "List ClickUp workflow templates with title, item URL, creator byline and summary (5-30 s)."
+        },
+        {
+          "name": "search_clinical_trials",
+          "description": "Search ClinicalTrials.gov v2 for studies by condition, drug or term with status, phases, dates and locations."
+        },
+        {
+          "name": "search_codeberg_repos",
+          "description": "Search public Codeberg repositories by keyword with owner, stars, forks, language and topics (5-40 s)."
+        }
+      ],
+      "pricing": {
+        "free": "$0 for 50 calls/month",
+        "pro": "$9/month for 3,673 calls/month",
+        "business": "$29/month for 11,836 calls/month",
+        "x402": "$0.01 USDC on Base per call (keyless HTTP 402)"
+      },
+      "documentationUrl": "https://mcpize.com/mcp/developer-reference-data",
+      "glamaUrl": "https://glama.ai/mcp/connectors/io.github.benthepythondev00/developer-reference-data"
+    }
+  },
+  "icons": [
+    {
+      "src": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-JzYxIf023Jr09xqFv-2qA7e0CyYS-countriesnow-flags-scraper.png",
+      "mimeType": "image/png"
+    }
+  ]
+}

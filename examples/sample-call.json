@@ -1,0 +1,8 @@
+{
+  "server": "developer-reference-data",
+  "endpoint": "https://developer-reference-data.mcpize.run/mcp",
+  "tool": "list_cisa_kev_vulnerabilities",
+  "arguments": null,
+  "captured_at": "2026-12-18",
+  "source": "MCPize listing long description (https://mcpize.com/mcp/developer-reference-data), read 2026-12-29"
+}

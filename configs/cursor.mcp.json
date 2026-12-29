@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "developer-reference-data": {
+      "url": "https://developer-reference-data.mcpize.run/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_MCPIZE_API_KEY"
+      }
+    }
+  }
+}

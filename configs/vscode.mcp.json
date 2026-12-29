@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "mcpize-api-key",
+      "description": "MCPize API key for Developer Reference Data: CVE, Certificates, Countries & Packages (20 Tools)",
+      "password": true
+    }
+  ],
+  "servers": {
+    "developer-reference-data": {
+      "type": "http",
+      "url": "https://developer-reference-data.mcpize.run/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:mcpize-api-key}"
+      }
+    }
+  }
+}
